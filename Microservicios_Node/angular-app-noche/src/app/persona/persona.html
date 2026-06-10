@@ -1,0 +1,50 @@
+<div class="container">
+  <h2>Gestión de Personas</h2>
+
+  <div class="form-section">
+    <h3>{{ editandoId ? 'Editar' : 'Nueva' }} Persona</h3>
+    <input [(ngModel)]="personaForm.Nombre" placeholder="Nombre" />
+    <input [(ngModel)]="personaForm.Edad" type="number" placeholder="Edad" />
+    <input [(ngModel)]="personaForm.Discriminator" placeholder="Discriminator" />
+    <input [(ngModel)]="personaForm.Matricula" placeholder="Matrícula" />
+
+    <!-- Campo Ciudad: nuevo input agregado para capturar la ciudad de la persona -->
+    <input [(ngModel)]="personaForm.Ciudad" placeholder="Ciudad (mínimo 15 caracteres)" />
+
+    <!-- Mensaje de error de Ciudad: se muestra solo cuando el campo tiene menos de 15 caracteres al guardar -->
+    <span *ngIf="errorCiudad" style="color: red; font-size: 0.85rem;">{{ errorCiudad }}</span>
+
+    <button (click)="guardar()">{{ editandoId ? 'Actualizar' : 'Guardar' }}</button>
+    <button (click)="limpiar()" *ngIf="editandoId">Cancelar</button>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Nombre</th>
+        <th>Edad</th>
+        <th>Discriminator</th>
+        <th>Matrícula</th>
+        <!-- Columna Ciudad -->
+        <th>Ciudad</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let p of personas">
+        <td>{{ p.Id }}</td>
+        <td>{{ p.Nombre }}</td>
+        <td>{{ p.Edad }}</td>
+        <td>{{ p.Discriminator }}</td>
+        <td>{{ p.Matricula }}</td>
+        <!-- Celda que muestra el valor de Ciudad para cada registro -->
+        <td>{{ p.Ciudad }}</td>
+        <td>
+          <button (click)="editar(p)">Editar</button>
+          <button (click)="eliminar(p.Id!)">Eliminar</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
